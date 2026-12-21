@@ -4,7 +4,7 @@ MME-429(L) Materials Engineering Lab-VI · Open-Ended Lab (Experiment 12) · Gro
 
 A web app that predicts GMAW bead **width, height and depth** (mm) from **wire feed speed** (m/min), **travel speed** (mm/s) and **voltage** (V), checks the model against welding physics, and recommends parameters for a target bead.
 
-> **Website:** https://maqsood515751-debug.github.io/G5_WeldBeadPredictor/ · **App:** (link added after Streamlit deploy) · **GitHub:** https://github.com/maqsood515751-debug/G5_WeldBeadPredictor
+> **Website:** https://maqsood515751-debug.github.io/G5_WeldBeadPredictor/ · **App:** https://g5-weld-bead-predictor.streamlit.app · **GitHub:** https://github.com/maqsood515751-debug/G5_WeldBeadPredictor
 
 ## Project structure
 

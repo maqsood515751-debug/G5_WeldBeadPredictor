@@ -7,7 +7,7 @@ subtitle: "Machine-learning prediction of GMAW bead width, height and depth"
 
 ::: {.callout-tip}
 ## Try the app
-**[Open the Weld Bead Geometry Predictor](APP_URL)** in any browser; nothing needs to be installed.
+**[Open the Weld Bead Geometry Predictor](https://g5-weld-bead-predictor.streamlit.app)** in any browser; nothing needs to be installed.
 :::
 
 ## What this project does
@@ -37,5 +37,5 @@ See [Model](model.qmd) and [Discussion](discussion.qmd) for details.
 
 ## Links
 
-- **App:** [APP_URL](APP_URL)
+- **App:** [https://g5-weld-bead-predictor.streamlit.app](https://g5-weld-bead-predictor.streamlit.app)
 - **Code and data:** [GitHub repository](https://github.com/maqsood515751-debug/G5_WeldBeadPredictor)

@@ -3,7 +3,7 @@ title: "App"
 ---
 
 ::: {.callout-tip}
-**[Open the app](APP_URL)** · no installation needed · the user manual is in the submission (4_User_Manual).
+**[Open the app](https://g5-weld-bead-predictor.streamlit.app)** · no installation needed · the user manual is in the submission (4_User_Manual).
 :::
 
 ## Inputs

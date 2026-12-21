@@ -60,7 +60,7 @@
     "href": "index.html#links",
     "title": "Weld Bead Geometry Predictor",
     "section": "Links",
-    "text": "Links\n\nApp: APP_URL\nCode and data: GitHub repository"
+    "text": "Links\n\nApp: https://g5-weld-bead-predictor.streamlit.app\nCode and data: GitHub repository"
   },
   {
     "objectID": "data.html",

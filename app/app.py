@@ -50,6 +50,43 @@ LIMITATIONS = (
 
 st.set_page_config(page_title="G5 Weld Bead Geometry Predictor", page_icon="🔥", layout="wide")
 
+AUTHOR = "Maqsood Ahmad"   # shown in the banner and footer
+
+st.markdown("""
+<style>
+.hero {background: linear-gradient(120deg, #ff512f 0%, #f09819 35%, #dd2476 70%, #6a3093 100%);
+       border-radius: 22px; padding: 26px 32px; color: white; margin-bottom: 14px;
+       box-shadow: 0 10px 30px rgba(221, 36, 118, .25);}
+.hero h1 {color: white; margin: 0; font-size: 2.3rem; line-height: 1.15;}
+.hero .sub {opacity: .95; font-size: 1.02rem; margin-top: 6px;}
+.hero .by {display: inline-block; margin-top: 12px; background: rgba(255,255,255,.22);
+           padding: 6px 16px; border-radius: 999px; font-weight: 700; letter-spacing: .3px;}
+.card {border-radius: 18px; padding: 18px 20px; color: white; height: 100%;
+       box-shadow: 0 8px 20px rgba(0,0,0,.12); transition: transform .15s;}
+.card:hover {transform: translateY(-4px) rotate(-.5deg);}
+.card .lbl {font-size: .95rem; opacity: .95; font-weight: 600;}
+.card .val {font-size: 2.3rem; font-weight: 800; line-height: 1.1; margin: 4px 0;}
+.card .rng {font-size: .85rem; opacity: .95;}
+.c-width {background: linear-gradient(135deg, #ff6a00, #ee0979);}
+.c-height {background: linear-gradient(135deg, #8e2de2, #4a00e0);}
+.c-depth {background: linear-gradient(135deg, #00b09b, #0f7bdc);}
+.quip {background: #fff; border-left: 6px solid #ff5a1f; border-radius: 12px; padding: 10px 16px;
+       margin: 6px 0 14px 0; font-style: italic; box-shadow: 0 3px 10px rgba(0,0,0,.05);}
+.stTabs [data-baseweb="tab"] {font-weight: 700;}
+.madeby {text-align: center; padding: 14px; border-radius: 16px; margin-top: 8px; color: white;
+         background: linear-gradient(90deg, #6a3093, #dd2476, #f09819); font-weight: 700;}
+</style>
+""", unsafe_allow_html=True)
+
+QUIPS = [
+    "🔥 Why did the weld bead go to therapy? It had too much stress at the toe.",
+    "⚡ Keep calm and keep your arc length steady.",
+    "🧲 Welders don't get angry, they just get a little heated.",
+    "🛠️ Our models are like a good bead: not perfect, but they hold things together.",
+    "🌈 Fun fact: a random split will make you feel great. A blocked split will tell you the truth.",
+    "😎 A great weld and a great joke have one thing in common: good penetration of the material.",
+]
+
 
 # ---------------------------------------------------------------- loading
 @st.cache_resource
@@ -102,12 +139,23 @@ def out_of_range(values):
 
 
 # ---------------------------------------------------------------- header and inputs
-st.title("Weld Bead Geometry Predictor (GMAW)")
-st.caption("MME-429(L) Materials Engineering Lab-VI · Open-Ended Lab (Experiment 12) · Group 5 · "
-           "Machine-learning prediction of bead width, height and depth")
+st.markdown(f"""
+<div class="hero">
+  <h1>🔥 Weld Bead Geometry Predictor ⚡</h1>
+  <div class="sub">Machine learning that guesses your GMAW bead's <b>width, height and depth</b> before you strike the arc.
+  MME-429(L) Materials Engineering Lab-VI · Open-Ended Lab (Experiment 12) · Group 5</div>
+  <div class="by">👨‍🏭 Made by {AUTHOR}</div>
+</div>
+""", unsafe_allow_html=True)
+st.markdown(f'<div class="quip">{QUIPS[st.session_state.get("_q", 0) % len(QUIPS)]}</div>',
+            unsafe_allow_html=True)
 st.info(LIMITATIONS, icon="ℹ️")
 
 with st.sidebar:
+    st.markdown("## 🎛️ Welding knobs")
+    if st.button("😂 Tell me another welding joke", width="stretch"):
+        st.session_state["_q"] = st.session_state.get("_q", 0) + 1
+        st.rerun()
     st.header("Inputs")
     wfs = st.number_input("Wire feed speed (m/min)", min_value=0.0, max_value=30.0, value=6.5, step=0.1,
                           help=f"Training range {RANGE['wire_feed_m_min'][0]}–{RANGE['wire_feed_m_min'][1]} m/min")
@@ -126,8 +174,8 @@ values = {"wire_feed_m_min": wfs, "speed_mm_s": speed, "voltage_v": volt}
 invalid = [f"{LABEL[x]} must be greater than 0 {UNIT[x]}." for x, v in values.items() if v is None or v <= 0]
 oor = out_of_range(values) if not invalid else []
 
-tabs = st.tabs(["1 · Prediction", "2 · Bead shape", "3 · Model performance", "4 · Parameter effects",
-                "5 · Data explorer", "6 · Reverse design", "7 · Batch check"])
+tabs = st.tabs(["🎯 1 · Prediction", "🌋 2 · Bead shape", "📊 3 · Model performance", "🧪 4 · Parameter effects",
+                "🔍 5 · Data explorer", "🪄 6 · Reverse design", "📦 7 · Batch check"])
 
 # ---------------------------------------------------------------- 1 prediction
 with tabs[0]:
@@ -142,13 +190,22 @@ with tabs[0]:
         pred = {t: float(v[0]) for t, v in predict(MODEL, [[wfs, speed, volt]]).items()}
         cols = st.columns(3)
         rows = []
+        icon = {"width_mm": "↔️", "height_mm": "⛰️", "depth_mm": "⬇️"}
         for c, t in zip(cols, TARGETS):
             mae = expected_mae(t, MODEL)
             lo, hi = max(pred[t] - mae, 0.0), pred[t] + mae
-            c.metric(f"{LABEL[t]} (mm)", f"{pred[t]:.2f} mm")
-            c.caption(f"Likely range: {lo:.2f} – {hi:.2f} mm (± typical error {mae:.2f} mm)")
+            c.markdown(f'<div class="card c-{t.replace("_mm", "")}"><div class="lbl">{icon[t]} {LABEL[t]} (mm)</div>'
+                       f'<div class="val">{pred[t]:.2f} mm</div>'
+                       f'<div class="rng">Likely range: {lo:.2f} – {hi:.2f} mm<br>(± typical error {mae:.2f} mm)</div></div>',
+                       unsafe_allow_html=True)
             rows.append({"output": LABEL[t], "predicted (mm)": round(pred[t], 2),
                          "lower (mm)": round(lo, 2), "upper (mm)": round(hi, 2)})
+        st.write("")
+        ratio = pred["width_mm"] / max(pred["height_mm"], 0.01)
+        mood = ("🥞 Flat and wide: a pancake bead. Great wetting, maybe check penetration." if ratio > 4 else
+                "⛰️ Tall and narrow: a mountain bead. Watch out for poor toe blending." if ratio < 2 else
+                "😄 Nicely balanced bead. Your weld inspector would smile.")
+        st.markdown(f"**Bead mood:** {mood} (width ÷ height = {ratio:.1f})")
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         heat_ratio = wfs / speed * 1000 / 60  # mm of wire per mm of weld
         st.markdown(f"Model: **{model_label}** · Wire deposited per mm of weld: **{heat_ratio:.1f} mm wire/mm** "
@@ -396,3 +453,5 @@ st.markdown("**Methods:** scikit-learn (Pedregosa et al., *J. Mach. Learn. Res.*
             "LinearRegression and RandomForestRegressor (300 trees). Welding background: S. Kou, *Welding "
             "Metallurgy*, 2nd ed., Wiley, 2003.")
 st.caption(LIMITATIONS.replace("**Limitations.**", "Limitations:"))
+st.markdown(f'<div class="madeby">🔥 Made with sparks, sweat and scikit-learn by {AUTHOR} · '
+            f'MME-429(L) Group 5 · 2026 ⚡</div>', unsafe_allow_html=True)

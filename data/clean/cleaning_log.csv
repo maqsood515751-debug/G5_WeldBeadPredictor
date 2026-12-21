@@ -1,0 +1,6 @@
+step,rows
+raw rows,2170
+depth sign changed to positive (2156 rows; no rows removed),0
+removed: missing value,0
+"removed: zero width, height or depth (no measurable bead)",15
+clean rows,2155

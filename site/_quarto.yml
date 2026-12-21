@@ -1,0 +1,30 @@
+project:
+  type: website
+  output-dir: ../docs
+
+website:
+  title: "G5 Weld Bead Geometry Predictor"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: data.qmd
+        text: Data
+      - href: method.qmd
+        text: Method
+      - href: results.qmd
+        text: Results
+      - href: app.qmd
+        text: App
+      - href: discussion.qmd
+        text: Discussion
+      - href: about.qmd
+        text: Team & sources
+  page-footer:
+    center: "Data: Thompson Martinez et al., *Data in Brief* 35, 106790 (2021), [doi:10.17632/2nyjpb89bf.1](https://doi.org/10.17632/2nyjpb89bf.1), CC BY 4.0 · MME-429(L) Group 5"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    fig-align: center

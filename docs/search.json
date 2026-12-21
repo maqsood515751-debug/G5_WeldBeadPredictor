@@ -1,0 +1,233 @@
+[
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results",
+    "section": "",
+    "text": "Output\nModel\nExperiment split\nBlocked split\nRandom 80/20\n\n\n\n\nWidth\nLinear regression\n−0.31 / 1.09\n0.02 / 0.99\n0.52 / 0.69\n\n\nWidth\nRandom forest\n−1.32 / 1.59\n−0.11 / 0.99\n0.68 / 0.52\n\n\nHeight\nLinear regression\n−1.38 / 1.11\n−0.07 / 0.72\n0.21 / 0.61\n\n\nHeight\nRandom forest\n−2.04 / 1.26\n0.26 / 0.61\n0.81 / 0.31\n\n\nDepth\nLinear regression\n−2.52 / 1.40\n−0.18 / 0.76\n0.15 / 0.63\n\n\nDepth\nRandom forest\n−3.64 / 1.69\n0.18 / 0.63\n0.77 / 0.31\n\n\n\n\n\n\nR² and MAE by split method\n\n\n\nThe random split greatly overestimates performance.\nOn unseen time blocks the random forest is best for height and depth.\nOn a new experiment every model fails (negative R²). Linear regression fails least, because only it can extrapolate.\n\n\n\n\nParity plots: blocked split"
+  },
+  {
+    "objectID": "results.html#model-performance-r²-mae-in-mm",
+    "href": "results.html#model-performance-r²-mae-in-mm",
+    "title": "Results",
+    "section": "",
+    "text": "Output\nModel\nExperiment split\nBlocked split\nRandom 80/20\n\n\n\n\nWidth\nLinear regression\n−0.31 / 1.09\n0.02 / 0.99\n0.52 / 0.69\n\n\nWidth\nRandom forest\n−1.32 / 1.59\n−0.11 / 0.99\n0.68 / 0.52\n\n\nHeight\nLinear regression\n−1.38 / 1.11\n−0.07 / 0.72\n0.21 / 0.61\n\n\nHeight\nRandom forest\n−2.04 / 1.26\n0.26 / 0.61\n0.81 / 0.31\n\n\nDepth\nLinear regression\n−2.52 / 1.40\n−0.18 / 0.76\n0.15 / 0.63\n\n\nDepth\nRandom forest\n−3.64 / 1.69\n0.18 / 0.63\n0.77 / 0.31\n\n\n\n\n\n\nR² and MAE by split method\n\n\n\nThe random split greatly overestimates performance.\nOn unseen time blocks the random forest is best for height and depth.\nOn a new experiment every model fails (negative R²). Linear regression fails least, because only it can extrapolate.\n\n\n\n\nParity plots: blocked split"
+  },
+  {
+    "objectID": "results.html#feature-importance",
+    "href": "results.html#feature-importance",
+    "title": "Results",
+    "section": "Feature importance",
+    "text": "Feature importance\n\n\n\nRandom forest feature importance"
+  },
+  {
+    "objectID": "results.html#physics-checks",
+    "href": "results.html#physics-checks",
+    "title": "Results",
+    "section": "Physics checks",
+    "text": "Physics checks\n\n\n\nPredicted geometry as wire feed speed (top) and travel speed (bottom) are swept\n\n\nLinear regression passes for width and depth. Both models predict that height decreases with wire feed speed. This comes from the data: the parameters were changed together, and the highest wire feed was only welded at the lowest voltage."
+  },
+  {
+    "objectID": "results.html#discussion",
+    "href": "results.html#discussion",
+    "title": "Results",
+    "section": "Discussion",
+    "text": "Discussion\n\nWhich model is better? The random forest is better for new time blocks. Linear regression is better for a new experiment and more physically consistent.\nData-driven vs physical models (Group 3): the Rosenthal model always follows physics and can extrapolate, but it ignores arc pressure, metal transfer and weld-pool flow. The ML model includes these effects only for its training conditions. A hybrid approach, using physics-based inputs such as deposited wire per mm, combines the strengths of both.\nMain limitation: only 13 parameter combinations, plus slow transients after each change. A designed experiment with more combinations, each held until the bead is steady, would help more than a better algorithm."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Weld Bead Geometry Predictor",
+    "section": "",
+    "text": "MME-429(L) Materials Engineering Lab-VI · Open-Ended Lab (Experiment 12) · Group 5"
+  },
+  {
+    "objectID": "index.html#what-this-project-does",
+    "href": "index.html#what-this-project-does",
+    "title": "Weld Bead Geometry Predictor",
+    "section": "What this project does",
+    "text": "What this project does\nWe built a free web app that predicts the width, height and depth of a gas metal arc weld (GMAW) bead from three parameters: wire feed speed (m/min), travel speed (mm/s) and arc voltage (V). Two machine-learning models (linear regression and random forest) were trained on an open GMAW dataset, tested honestly on data they had not seen, and checked against welding physics.\n\n\n\nThe app’s prediction tab"
+  },
+  {
+    "objectID": "index.html#key-results",
+    "href": "index.html#key-results",
+    "title": "Weld Bead Geometry Predictor",
+    "section": "Key results",
+    "text": "Key results\n\n\n\nOutput\nBest model (unseen time blocks)\nTypical error (MAE)\n\n\n\n\nWidth\nLinear regression\n0.99 mm\n\n\nHeight\nRandom forest\n0.61 mm\n\n\nDepth\nRandom forest\n0.63 mm\n\n\n\n\nA random split overestimates performance (R² up to 0.81) because neighbouring measurements are near-copies; with honest splits R² is at most 0.26.\nThe dataset has only 13 parameter combinations, and the bead responds slowly to each change, which limits any model that sees only three inputs.\nWidth and depth follow welding physics in the linear model; height does not in this dataset.\n\nSee Model and Discussion for details."
+  },
+  {
+    "objectID": "index.html#links",
+    "href": "index.html#links",
+    "title": "Weld Bead Geometry Predictor",
+    "section": "Links",
+    "text": "Links\n\nApp: APP_URL\nCode and data: GitHub repository"
+  },
+  {
+    "objectID": "data.html",
+    "href": "data.html",
+    "title": "Data",
+    "section": "",
+    "text": "R. Thompson Martinez, G. Alvarez Bestard and S. C. Absi Alfaro, “Two gas metal arc welding process dataset of arc parameters and input parameters,” Data in Brief, 35, 106790, 2021. Data: doi:10.17632/2nyjpb89bf.1 (CC BY 4.0). No other data was used.\nTwo bead-on-plate experiments were filmed and the bead geometry was measured from the images: 1,006 rows in experiment 1 and 1,164 in experiment 2."
+  },
+  {
+    "objectID": "data.html#source",
+    "href": "data.html#source",
+    "title": "Data",
+    "section": "",
+    "text": "R. Thompson Martinez, G. Alvarez Bestard and S. C. Absi Alfaro, “Two gas metal arc welding process dataset of arc parameters and input parameters,” Data in Brief, 35, 106790, 2021. Data: doi:10.17632/2nyjpb89bf.1 (CC BY 4.0). No other data was used.\nTwo bead-on-plate experiments were filmed and the bead geometry was measured from the images: 1,006 rows in experiment 1 and 1,164 in experiment 2."
+  },
+  {
+    "objectID": "data.html#cleaning",
+    "href": "data.html#cleaning",
+    "title": "Data",
+    "section": "Cleaning",
+    "text": "Cleaning\n\n\n\nStep\nRows\n\n\n\n\nRaw rows\n2,170\n\n\nDepth converted from negative (below surface) to positive\n–\n\n\nRemoved: missing value\n0\n\n\nRemoved: zero width, height or depth (no measurable bead)\n15\n\n\nClean rows\n2,155\n\n\n\nColumns were renamed with units: velocity → wire_feed_m_min, weld_velocity → speed_mm_s, tension → voltage_v, high → height_mm. The raw files are never edited; all cleaning is in the notebook."
+  },
+  {
+    "objectID": "data.html#training-range",
+    "href": "data.html#training-range",
+    "title": "Data",
+    "section": "Training range",
+    "text": "Training range\n\n\n\nInput\nMinimum\nMaximum\n\n\n\n\nWire feed speed\n4.8 m/min\n8.2 m/min\n\n\nTravel speed\n6.2 mm/s\n13.4 mm/s\n\n\nVoltage\n17 V\n32 V\n\n\n\nOnly 13 distinct parameter combinations were welded (7 in experiment 1, 6 in experiment 2)."
+  },
+  {
+    "objectID": "data.html#exploration",
+    "href": "data.html#exploration",
+    "title": "Data",
+    "section": "Exploration",
+    "text": "Exploration\n\n\n\nBead geometry against each input\n\n\n\n\n\nBead geometry in recording order: after each change of parameters the bead moves slowly to a new level\n\n\n\n\n\nCorrelation matrix"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Team & sources",
+    "section": "",
+    "text": "Student\nName\nResponsibility\n\n\n\n\nA\n[Name]\nLoading, cleaning and exploring the data; data dictionary\n\n\nB\n[Name]\nTraining, splitting, evaluation, physics checks\n\n\nC\n[Name]\nStreamlit app\n\n\nD\n[Name]\nWebsite, report, user manual, README"
+  },
+  {
+    "objectID": "about.html#team",
+    "href": "about.html#team",
+    "title": "Team & sources",
+    "section": "",
+    "text": "Student\nName\nResponsibility\n\n\n\n\nA\n[Name]\nLoading, cleaning and exploring the data; data dictionary\n\n\nB\n[Name]\nTraining, splitting, evaluation, physics checks\n\n\nC\n[Name]\nStreamlit app\n\n\nD\n[Name]\nWebsite, report, user manual, README"
+  },
+  {
+    "objectID": "about.html#sources",
+    "href": "about.html#sources",
+    "title": "Team & sources",
+    "section": "Sources",
+    "text": "Sources\n\nR. Thompson Martinez, G. Alvarez Bestard and S. C. Absi Alfaro, “Two gas metal arc welding process dataset of arc parameters and input parameters,” Data in Brief, 35, 106790, 2021. Data: doi:10.17632/2nyjpb89bf.1 (CC BY 4.0).\nF. Pedregosa et al., “Scikit-learn: Machine learning in Python,” J. Mach. Learn. Res., 12, 2825–2830, 2011.\nG. James, D. Witten, T. Hastie and R. Tibshirani, An Introduction to Statistical Learning, 2nd ed., Springer, 2021.\nS. Kou, Welding Metallurgy, 2nd ed., Wiley, 2003.\n\nAll figures on this site are our own plots or screenshots of our own app."
+  },
+  {
+    "objectID": "app.html",
+    "href": "app.html",
+    "title": "App",
+    "section": "",
+    "text": "Tip\n\n\n\nOpen the app · no installation needed · the user manual is in the submission (4_User_Manual)."
+  },
+  {
+    "objectID": "app.html#inputs",
+    "href": "app.html#inputs",
+    "title": "App",
+    "section": "Inputs",
+    "text": "Inputs\n\n\n\nInput\nUnit\nTraining range\n\n\n\n\nWire feed speed\nm/min\n4.8 – 8.2\n\n\nTravel speed\nmm/s\n6.2 – 13.4\n\n\nVoltage\nV\n17 – 32\n\n\nModel\n–\nRandom forest or linear regression"
+  },
+  {
+    "objectID": "app.html#the-seven-outputs",
+    "href": "app.html#the-seven-outputs",
+    "title": "App",
+    "section": "The seven outputs",
+    "text": "The seven outputs\n\nPrediction of width, height and depth with a likely range (± typical error)\nBead shape: scaled cross-section sketch\nModel performance: R², MAE and parity plots, with the split method stated\nParameter effects with a PASS/FAIL physics check\nData explorer with training ranges and an out-of-range warning\nReverse design: closest parameters for a target width and depth\nBatch check: upload a CSV, get errors and MAE, download the results\n\nWrong, missing or unrealistic inputs give a clear warning and never crash the app. A limitations note is always visible, every number has a unit, and the dataset is cited in the footer."
+  },
+  {
+    "objectID": "app.html#screenshots",
+    "href": "app.html#screenshots",
+    "title": "App",
+    "section": "Screenshots",
+    "text": "Screenshots\n\n\n\nBead shape\n\n\n\n\n\nParameter effects with physics check\n\n\n\n\n\nReverse design\n\n\n\n\n\nBatch check"
+  },
+  {
+    "objectID": "discussion.html",
+    "href": "discussion.html",
+    "title": "Discussion",
+    "section": "",
+    "text": "For new time blocks of the same experiments, the random forest is better for height and depth. For a completely new experiment, linear regression is better: the random forest cannot predict outside the values it has seen, while a linear trend can extrapolate. The linear model is also more physically consistent."
+  },
+  {
+    "objectID": "discussion.html#which-model-is-better-on-unseen-data",
+    "href": "discussion.html#which-model-is-better-on-unseen-data",
+    "title": "Discussion",
+    "section": "",
+    "text": "For new time blocks of the same experiments, the random forest is better for height and depth. For a completely new experiment, linear regression is better: the random forest cannot predict outside the values it has seen, while a linear trend can extrapolate. The linear model is also more physically consistent."
+  },
+  {
+    "objectID": "discussion.html#why-a-random-split-overestimates-performance",
+    "href": "discussion.html#why-a-random-split-overestimates-performance",
+    "title": "Discussion",
+    "section": "Why a random split overestimates performance",
+    "text": "Why a random split overestimates performance\nThe measurements are camera frames a fraction of a second apart along a continuous weld, so each row is almost identical to its neighbours. In a random split nearly every test row has a near-twin in training, and the model recalls it instead of predicting. R² rises from 0.26 (blocked) to 0.81 (random) for height, which is not real skill."
+  },
+  {
+    "objectID": "discussion.html#physical-consistency",
+    "href": "discussion.html#physical-consistency",
+    "title": "Discussion",
+    "section": "Physical consistency",
+    "text": "Physical consistency\nWidth and depth grow with wire feed speed and shrink with travel speed in the linear model, as welding physics predicts. Height falls with wire feed in this dataset, because the parameters were changed together (8.2 m/min was only welded at 17 V) and the bead was still adjusting to earlier settings."
+  },
+  {
+    "objectID": "discussion.html#training-range-limits",
+    "href": "discussion.html#training-range-limits",
+    "title": "Discussion",
+    "section": "Training-range limits",
+    "text": "Training-range limits\nOnly 13 parameter combinations were welded, for one wire, gas and plate. Predictions outside 4.8–8.2 m/min, 6.2–13.4 mm/s and 17–32 V are extrapolations, and the app warns about them. More combinations, each held until the bead is steady, would improve the model more than a more complex algorithm."
+  },
+  {
+    "objectID": "discussion.html#data-driven-vs-physical-models-group-3",
+    "href": "discussion.html#data-driven-vs-physical-models-group-3",
+    "title": "Discussion",
+    "section": "Data-driven vs physical models (Group 3)",
+    "text": "Data-driven vs physical models (Group 3)\nThe Rosenthal model (Group 3) follows physics everywhere but ignores arc pressure, metal transfer and weld-pool flow and needs an assumed efficiency. The machine-learning model captures these effects, but only inside its data. A hybrid, with physics-based inputs such as deposited wire per mm of weld, would combine the strengths of both."
+  },
+  {
+    "objectID": "discussion.html#limitations",
+    "href": "discussion.html#limitations",
+    "title": "Discussion",
+    "section": "Limitations",
+    "text": "Limitations\n\nThe bead’s dependence on recent history is not modelled.\nThe likely range (± MAE) is about a 50 % interval, not a guarantee.\nResults apply only to the dataset’s material, wire, gas and bead-on-plate welds. Always confirm with a test weld."
+  },
+  {
+    "objectID": "method.html",
+    "href": "method.html",
+    "title": "Method",
+    "section": "",
+    "text": "Two scikit-learn models are trained for each output (width, height, depth), using wire feed speed, travel speed and voltage as inputs:\n\nLinear regression: simple and smooth, and can extrapolate a trend.\nRandom forest: 300 trees, minimum 2 samples per leaf. It learns non-linear effects but cannot extrapolate."
+  },
+  {
+    "objectID": "method.html#models",
+    "href": "method.html#models",
+    "title": "Method",
+    "section": "",
+    "text": "Two scikit-learn models are trained for each output (width, height, depth), using wire feed speed, travel speed and voltage as inputs:\n\nLinear regression: simple and smooth, and can extrapolate a trend.\nRandom forest: 300 trees, minimum 2 samples per leaf. It learns non-linear effects but cannot extrapolate."
+  },
+  {
+    "objectID": "method.html#why-the-split-method-matters",
+    "href": "method.html#why-the-split-method-matters",
+    "title": "Method",
+    "section": "Why the split method matters",
+    "text": "Why the split method matters\nThe measurements are camera frames taken a fraction of a second apart along a continuous weld, so neighbouring rows are almost identical. A random split puts near-copies of test rows into the training set, and the score looks falsely high. Three split methods are compared:\n\n\n\n\n\n\n\n\nSplit\nHow\nPurpose\n\n\n\n\nExperiment\nTrain on experiment 1, test on 2, then swap\nHardest test: a new set of welds\n\n\nBlocked\n5 contiguous time blocks per experiment; each held out in turn\nHonest error inside the data; used for the app’s uncertainty range\n\n\nRandom 80/20\nRandom rows\nComparison only, to show the leakage\n\n\n\nMetrics: R² (1 = perfect, 0 = no better than the mean, negative = worse than the mean) and MAE in mm."
+  },
+  {
+    "objectID": "method.html#physics-checks",
+    "href": "method.html#physics-checks",
+    "title": "Method",
+    "section": "Physics checks",
+    "text": "Physics checks\nEach input is swept across its training range while the other two are held at their medians. Width, height and depth should increase with wire feed speed (more metal and current) and decrease with travel speed (less heat and metal per mm)."
+  },
+  {
+    "objectID": "method.html#tools",
+    "href": "method.html#tools",
+    "title": "Method",
+    "section": "Tools",
+    "text": "Tools\nPython, pandas, scikit-learn, matplotlib and joblib in a Jupyter notebook (notebooks/analysis.ipynb); Streamlit for the app; Quarto for this website; GitHub for version control."
+  }
+]

@@ -1,0 +1,23 @@
+---
+title: "Team & sources"
+---
+
+## Team
+
+| Student | Name | Responsibility |
+|---|---|---|
+| A | [Name] | Loading, cleaning and exploring the data; data dictionary |
+| B | [Name] | Training, splitting, evaluation, physics checks |
+| C | [Name] | Streamlit app |
+| D | [Name] | Website, report, user manual, README |
+
+## Sources
+
+1. R. Thompson Martinez, G. Alvarez Bestard and S. C. Absi Alfaro, "Two gas metal arc welding process dataset of arc
+   parameters and input parameters," *Data in Brief*, 35, 106790, 2021. Data:
+   [doi:10.17632/2nyjpb89bf.1](https://doi.org/10.17632/2nyjpb89bf.1) (CC BY 4.0).
+2. F. Pedregosa et al., "Scikit-learn: Machine learning in Python," *J. Mach. Learn. Res.*, 12, 2825–2830, 2011.
+3. G. James, D. Witten, T. Hastie and R. Tibshirani, *An Introduction to Statistical Learning*, 2nd ed., Springer, 2021.
+4. S. Kou, *Welding Metallurgy*, 2nd ed., Wiley, 2003.
+
+All figures on this site are our own plots or screenshots of our own app.

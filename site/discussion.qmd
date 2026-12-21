@@ -1,0 +1,33 @@
+---
+title: "Discussion"
+---
+
+## Which model is better on unseen data?
+For new time blocks of the same experiments, the **random forest** is better for height and depth. For a completely new
+experiment, **linear regression** is better: the random forest cannot predict outside the values it has seen, while a
+linear trend can extrapolate. The linear model is also more physically consistent.
+
+## Why a random split overestimates performance
+The measurements are camera frames a fraction of a second apart along a continuous weld, so each row is almost identical
+to its neighbours. In a random split nearly every test row has a near-twin in training, and the model recalls it instead
+of predicting. R² rises from 0.26 (blocked) to 0.81 (random) for height, which is not real skill.
+
+## Physical consistency
+Width and depth grow with wire feed speed and shrink with travel speed in the linear model, as welding physics predicts.
+Height falls with wire feed in this dataset, because the parameters were changed together (8.2 m/min was only welded at
+17 V) and the bead was still adjusting to earlier settings.
+
+## Training-range limits
+Only 13 parameter combinations were welded, for one wire, gas and plate. Predictions outside 4.8–8.2 m/min,
+6.2–13.4 mm/s and 17–32 V are extrapolations, and the app warns about them. More combinations, each held until the bead
+is steady, would improve the model more than a more complex algorithm.
+
+## Data-driven vs physical models (Group 3)
+The Rosenthal model (Group 3) follows physics everywhere but ignores arc pressure, metal transfer and weld-pool flow and
+needs an assumed efficiency. The machine-learning model captures these effects, but only inside its data. A hybrid,
+with physics-based inputs such as deposited wire per mm of weld, would combine the strengths of both.
+
+## Limitations
+- The bead's dependence on recent history is not modelled.
+- The likely range (± MAE) is about a 50 % interval, not a guarantee.
+- Results apply only to the dataset's material, wire, gas and bead-on-plate welds. Always confirm with a test weld.

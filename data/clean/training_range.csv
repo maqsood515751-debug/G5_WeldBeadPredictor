@@ -1,0 +1,4 @@
+input,min,max,unit
+wire_feed_m_min,4.8,8.2,m/min
+speed_mm_s,6.2,13.4,mm/s
+voltage_v,17.0,32.0,V

@@ -1,0 +1,10 @@
+target,input,importance
+width_mm,wire_feed_m_min,0.22196859882299763
+width_mm,speed_mm_s,0.42366477052402696
+width_mm,voltage_v,0.3543666306529753
+height_mm,wire_feed_m_min,0.5900148925797947
+height_mm,speed_mm_s,0.058245899985960886
+height_mm,voltage_v,0.3517392074342446
+depth_mm,wire_feed_m_min,0.22662292825199679
+depth_mm,speed_mm_s,0.21053134159860465
+depth_mm,voltage_v,0.5628457301493986

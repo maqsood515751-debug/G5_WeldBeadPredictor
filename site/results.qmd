@@ -1,0 +1,38 @@
+---
+title: "Results"
+---
+
+## Model performance (R² / MAE in mm)
+
+| Output | Model | Experiment split | Blocked split | Random 80/20 |
+|---|---|---|---|---|
+| Width | Linear regression | −0.31 / 1.09 | 0.02 / 0.99 | 0.52 / 0.69 |
+| Width | Random forest | −1.32 / 1.59 | −0.11 / 0.99 | 0.68 / 0.52 |
+| Height | Linear regression | −1.38 / 1.11 | −0.07 / 0.72 | 0.21 / 0.61 |
+| Height | Random forest | −2.04 / 1.26 | 0.26 / 0.61 | 0.81 / 0.31 |
+| Depth | Linear regression | −2.52 / 1.40 | −0.18 / 0.76 | 0.15 / 0.63 |
+| Depth | Random forest | −3.64 / 1.69 | 0.18 / 0.63 | 0.77 / 0.31 |
+
+![R² and MAE by split method](images/05_split_method_comparison.png){width=100%}
+
+- The **random split greatly overestimates** performance.
+- On unseen time blocks the **random forest is best** for height and depth.
+- On a new experiment **every model fails** (negative R²). Linear regression fails least, because only it can extrapolate.
+
+![Parity plots: blocked split](images/06b_parity_blocked_split.png){width=100%}
+
+## Feature importance
+
+![Random forest feature importance](images/07_feature_importance.png){width=75%}
+
+## Physics checks
+
+![Predicted geometry as wire feed speed (top) and travel speed (bottom) are swept](images/08_physics_checks.png){width=100%}
+
+Linear regression passes for **width and depth**. Both models predict that **height decreases with wire feed speed**. This comes from the data: the parameters were changed together, and the highest wire feed was only welded at the lowest voltage.
+
+## Discussion
+
+- **Which model is better?** The random forest is better for new time blocks. Linear regression is better for a new experiment and more physically consistent.
+- **Data-driven vs physical models (Group 3):** the Rosenthal model always follows physics and can extrapolate, but it ignores arc pressure, metal transfer and weld-pool flow. The ML model includes these effects only for its training conditions. A hybrid approach, using physics-based inputs such as deposited wire per mm, combines the strengths of both.
+- **Main limitation:** only 13 parameter combinations, plus slow transients after each change. A designed experiment with more combinations, each held until the bead is steady, would help more than a better algorithm.

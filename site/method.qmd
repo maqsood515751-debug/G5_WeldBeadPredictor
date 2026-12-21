@@ -1,0 +1,30 @@
+---
+title: "Method"
+---
+
+## Models
+
+Two scikit-learn models are trained for each output (width, height, depth), using wire feed speed, travel speed and voltage as inputs:
+
+- **Linear regression**: simple and smooth, and can extrapolate a trend.
+- **Random forest**: 300 trees, minimum 2 samples per leaf. It learns non-linear effects but cannot extrapolate.
+
+## Why the split method matters
+
+The measurements are camera frames taken a fraction of a second apart along a continuous weld, so neighbouring rows are almost identical. A **random split** puts near-copies of test rows into the training set, and the score looks falsely high. Three split methods are compared:
+
+| Split | How | Purpose |
+|---|---|---|
+| **Experiment** | Train on experiment 1, test on 2, then swap | Hardest test: a new set of welds |
+| **Blocked** | 5 contiguous time blocks per experiment; each held out in turn | Honest error inside the data; used for the app's uncertainty range |
+| **Random 80/20** | Random rows | Comparison only, to show the leakage |
+
+Metrics: **R²** (1 = perfect, 0 = no better than the mean, negative = worse than the mean) and **MAE** in mm.
+
+## Physics checks
+
+Each input is swept across its training range while the other two are held at their medians. Width, height and depth should **increase with wire feed speed** (more metal and current) and **decrease with travel speed** (less heat and metal per mm).
+
+## Tools
+
+Python, pandas, scikit-learn, matplotlib and joblib in a Jupyter notebook (`notebooks/analysis.ipynb`); Streamlit for the app; Quarto for this website; GitHub for version control.

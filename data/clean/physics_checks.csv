@@ -1,0 +1,13 @@
+target,model,input,expected,change_over_range_mm,share_of_steps_in_expected_direction,result
+width_mm,Linear,wire_feed_m_min,increase,1.6779785167391275,1.0,PASS
+width_mm,RandomForest,wire_feed_m_min,increase,0.446005670884718,0.6,PASS
+height_mm,Linear,wire_feed_m_min,increase,-1.1972707510212026,0.0,FAIL
+height_mm,RandomForest,wire_feed_m_min,increase,-0.9994981605876345,0.25,FAIL
+depth_mm,Linear,wire_feed_m_min,increase,0.6301110806923569,1.0,PASS
+depth_mm,RandomForest,wire_feed_m_min,increase,-0.4704072924729046,0.3333333333333333,FAIL
+width_mm,Linear,speed_mm_s,decrease,-1.4352447237863766,1.0,PASS
+width_mm,RandomForest,speed_mm_s,decrease,-0.5526748715493515,0.4,PASS
+height_mm,Linear,speed_mm_s,decrease,0.4198578474034975,0.0,FAIL
+height_mm,RandomForest,speed_mm_s,decrease,-0.6105473285146346,0.6666666666666666,PASS
+depth_mm,Linear,speed_mm_s,decrease,-0.28206674139321386,1.0,PASS
+depth_mm,RandomForest,speed_mm_s,decrease,-0.5757815329503229,0.5,PASS

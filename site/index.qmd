@@ -1,0 +1,41 @@
+---
+title: "Weld Bead Geometry Predictor"
+subtitle: "Machine-learning prediction of GMAW bead width, height and depth"
+---
+
+**MME-429(L) Materials Engineering Lab-VI · Open-Ended Lab (Experiment 12) · Group 5**
+
+::: {.callout-tip}
+## Try the app
+**[Open the Weld Bead Geometry Predictor](APP_URL)** in any browser; nothing needs to be installed.
+:::
+
+## What this project does
+
+We built a free web app that predicts the **width, height and depth** of a gas metal arc weld (GMAW) bead from three
+parameters: **wire feed speed** (m/min), **travel speed** (mm/s) and **arc voltage** (V). Two machine-learning models
+(linear regression and random forest) were trained on an open GMAW dataset, tested honestly on data they had not seen,
+and checked against welding physics.
+
+![The app's prediction tab](images/01_prediction.png){width=100%}
+
+## Key results
+
+| Output | Best model (unseen time blocks) | Typical error (MAE) |
+|---|---|---|
+| Width | Linear regression | 0.99 mm |
+| Height | Random forest | 0.61 mm |
+| Depth | Random forest | 0.63 mm |
+
+- A **random split overestimates** performance (R² up to 0.81) because neighbouring measurements are near-copies; with
+  honest splits R² is at most 0.26.
+- The dataset has only **13 parameter combinations**, and the bead responds slowly to each change, which limits any
+  model that sees only three inputs.
+- Width and depth follow welding physics in the linear model; height does not in this dataset.
+
+See [Model](model.qmd) and [Discussion](discussion.qmd) for details.
+
+## Links
+
+- **App:** [APP_URL](APP_URL)
+- **Code and data:** [GitHub repository](https://github.com/maqsood515751-debug/G5_WeldBeadPredictor)

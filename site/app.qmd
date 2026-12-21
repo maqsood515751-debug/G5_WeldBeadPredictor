@@ -1,0 +1,39 @@
+---
+title: "App"
+---
+
+::: {.callout-tip}
+**[Open the app](APP_URL)** · no installation needed · the user manual is in the submission (4_User_Manual).
+:::
+
+## Inputs
+
+| Input | Unit | Training range |
+|---|---|---|
+| Wire feed speed | m/min | 4.8 – 8.2 |
+| Travel speed | mm/s | 6.2 – 13.4 |
+| Voltage | V | 17 – 32 |
+| Model | – | Random forest or linear regression |
+
+## The seven outputs
+
+1. **Prediction** of width, height and depth with a likely range (± typical error)
+2. **Bead shape**: scaled cross-section sketch
+3. **Model performance**: R², MAE and parity plots, with the split method stated
+4. **Parameter effects** with a PASS/FAIL physics check
+5. **Data explorer** with training ranges and an out-of-range warning
+6. **Reverse design**: closest parameters for a target width and depth
+7. **Batch check**: upload a CSV, get errors and MAE, download the results
+
+Wrong, missing or unrealistic inputs give a clear warning and never crash the app. A limitations note is always visible,
+every number has a unit, and the dataset is cited in the footer.
+
+## Screenshots
+
+![Bead shape](images/02_bead_shape.png){width=100%}
+
+![Parameter effects with physics check](images/04_parameter_effects.png){width=100%}
+
+![Reverse design](images/06_reverse_design.png){width=100%}
+
+![Batch check](images/07_batch_check.png){width=100%}

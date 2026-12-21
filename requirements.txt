@@ -1,0 +1,7 @@
+# Used by Streamlit Community Cloud to install the app (choose Python 3.12 in Advanced settings)
+streamlit>=1.40
+pandas>=2.0
+numpy>=1.24
+scikit-learn==1.10.0  # must match the version that saved the models in app/
+matplotlib>=3.7
+joblib>=1.3

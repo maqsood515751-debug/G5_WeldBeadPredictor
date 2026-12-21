@@ -1,0 +1,84 @@
+{
+  "inputs": [
+    "wire_feed_m_min",
+    "speed_mm_s",
+    "voltage_v"
+  ],
+  "targets": [
+    "width_mm",
+    "height_mm",
+    "depth_mm"
+  ],
+  "source": "Thompson Martinez et al., Data in Brief 35 (2021) 106790; doi:10.17632/2nyjpb89bf.1",
+  "training_range": {
+    "wire_feed_m_min": [
+      4.8,
+      8.2
+    ],
+    "speed_mm_s": [
+      6.2,
+      13.4
+    ],
+    "voltage_v": [
+      17.0,
+      32.0
+    ]
+  },
+  "levels": {
+    "wire_feed_m_min": [
+      4.8,
+      5.5,
+      6.5,
+      7.5,
+      8.2
+    ],
+    "speed_mm_s": [
+      6.2,
+      8.0,
+      10.0,
+      12.0,
+      13.4
+    ],
+    "voltage_v": [
+      17.0,
+      20.0,
+      24.5,
+      29.0,
+      32.0
+    ]
+  },
+  "expected_mae_mm": {
+    "depth_mm|Linear": 0.7561935367553236,
+    "depth_mm|RandomForest": 0.6309019048617206,
+    "height_mm|Linear": 0.7247884730292485,
+    "height_mm|RandomForest": 0.6144356462470528,
+    "width_mm|Linear": 0.9913622130418057,
+    "width_mm|RandomForest": 0.9872189522567525
+  },
+  "expected_r2": {
+    "depth_mm|Linear": -0.18415272757491286,
+    "depth_mm|RandomForest": 0.1849361164115304,
+    "height_mm|Linear": -0.07222002995294186,
+    "height_mm|RandomForest": 0.26493630855397554,
+    "width_mm|Linear": 0.02254153448213303,
+    "width_mm|RandomForest": -0.10725163762563428
+  },
+  "experiment_split_mae_mm": {
+    "depth_mm|Linear": 1.4033027558237676,
+    "depth_mm|RandomForest": 1.6927388757381376,
+    "height_mm|Linear": 1.1089287111354562,
+    "height_mm|RandomForest": 1.260805550603503,
+    "width_mm|Linear": 1.0941615998761018,
+    "width_mm|RandomForest": 1.5919779934044693
+  },
+  "experiment_split_r2": {
+    "depth_mm|Linear": -2.5223796331127857,
+    "depth_mm|RandomForest": -3.640382972937389,
+    "height_mm|Linear": -1.3792129874275334,
+    "height_mm|RandomForest": -2.035490268728018,
+    "width_mm|Linear": -0.31409922913456856,
+    "width_mm|RandomForest": -1.3161708662754403
+  },
+  "split_method": "blocked split (5 contiguous time blocks) for the uncertainty range; experiment split (1->2, 2->1) reported as the hardest test",
+  "n_rows": 2155
+}

@@ -1,0 +1,31 @@
+target,model,split_method,r2_test,mae_test_mm,physics_check_speed,physics_check_wfs
+depth_mm,Linear,"blocked split (5 contiguous time blocks, pooled)",-0.1842,0.7562,PASS,PASS
+depth_mm,Linear,experiment split (1->2 and 2->1 pooled),-2.5224,1.4033,PASS,PASS
+depth_mm,Linear,random 80/20 (comparison only),0.1506,0.63,PASS,PASS
+depth_mm,RandomForest,"blocked split (5 contiguous time blocks, pooled)",0.1849,0.6309,PASS,FAIL
+depth_mm,RandomForest,experiment split (1->2 and 2->1 pooled),-3.6404,1.6927,PASS,FAIL
+depth_mm,RandomForest,random 80/20 (comparison only),0.7726,0.3114,PASS,FAIL
+height_mm,Linear,"blocked split (5 contiguous time blocks, pooled)",-0.0722,0.7248,FAIL,FAIL
+height_mm,Linear,experiment split (1->2 and 2->1 pooled),-1.3792,1.1089,FAIL,FAIL
+height_mm,Linear,random 80/20 (comparison only),0.2097,0.6107,FAIL,FAIL
+height_mm,RandomForest,"blocked split (5 contiguous time blocks, pooled)",0.2649,0.6144,PASS,FAIL
+height_mm,RandomForest,experiment split (1->2 and 2->1 pooled),-2.0355,1.2608,PASS,FAIL
+height_mm,RandomForest,random 80/20 (comparison only),0.814,0.3054,PASS,FAIL
+width_mm,Linear,"blocked split (5 contiguous time blocks, pooled)",0.0225,0.9914,PASS,PASS
+width_mm,Linear,experiment split (1->2 and 2->1 pooled),-0.3141,1.0942,PASS,PASS
+width_mm,Linear,random 80/20 (comparison only),0.5172,0.6909,PASS,PASS
+width_mm,RandomForest,"blocked split (5 contiguous time blocks, pooled)",-0.1073,0.9872,PASS,PASS
+width_mm,RandomForest,experiment split (1->2 and 2->1 pooled),-1.3162,1.592,PASS,PASS
+width_mm,RandomForest,random 80/20 (comparison only),0.6755,0.52,PASS,PASS
+width_mm,Linear,experiment 1->2,-1.4813,1.244,PASS,PASS
+width_mm,RandomForest,experiment 1->2,-3.7917,2.029,PASS,PASS
+height_mm,Linear,experiment 1->2,-1.9554,0.9304,FAIL,FAIL
+height_mm,RandomForest,experiment 1->2,-1.0248,0.7583,PASS,FAIL
+depth_mm,Linear,experiment 1->2,-4.1504,1.248,PASS,PASS
+depth_mm,RandomForest,experiment 1->2,-3.9108,1.2952,PASS,FAIL
+width_mm,Linear,experiment 2->1,0.0022,0.9227,PASS,PASS
+width_mm,RandomForest,experiment 2->1,-0.319,1.0919,PASS,PASS
+height_mm,Linear,experiment 2->1,-4.2602,1.3132,FAIL,FAIL
+height_mm,RandomForest,experiment 2->1,-7.5822,1.8358,PASS,FAIL
+depth_mm,Linear,experiment 2->1,-6.8618,1.581,PASS,PASS
+depth_mm,RandomForest,experiment 2->1,-11.578,2.1477,PASS,FAIL

@@ -1,0 +1,43 @@
+---
+title: "Data"
+---
+
+## Source
+
+R. Thompson Martinez, G. Alvarez Bestard and S. C. Absi Alfaro, "Two gas metal arc welding process dataset of arc
+parameters and input parameters," *Data in Brief*, 35, 106790, 2021.
+Data: [doi:10.17632/2nyjpb89bf.1](https://doi.org/10.17632/2nyjpb89bf.1) (CC BY 4.0). No other data was used.
+
+Two bead-on-plate experiments were filmed and the bead geometry was measured from the images:
+1,006 rows in experiment 1 and 1,164 in experiment 2.
+
+## Cleaning
+
+| Step | Rows |
+|---|---|
+| Raw rows | 2,170 |
+| Depth converted from negative (below surface) to positive | – |
+| Removed: missing value | 0 |
+| Removed: zero width, height or depth (no measurable bead) | 15 |
+| **Clean rows** | **2,155** |
+
+Columns were renamed with units: `velocity` → `wire_feed_m_min`, `weld_velocity` → `speed_mm_s`,
+`tension` → `voltage_v`, `high` → `height_mm`. The raw files are never edited; all cleaning is in the notebook.
+
+## Training range
+
+| Input | Minimum | Maximum |
+|---|---|---|
+| Wire feed speed | 4.8 m/min | 8.2 m/min |
+| Travel speed | 6.2 mm/s | 13.4 mm/s |
+| Voltage | 17 V | 32 V |
+
+Only **13 distinct parameter combinations** were welded (7 in experiment 1, 6 in experiment 2).
+
+## Exploration
+
+![Bead geometry against each input](images/02_scatter_inputs_outputs.png){width=100%}
+
+![Bead geometry in recording order: after each change of parameters the bead moves slowly to a new level](images/04_time_order.png){width=100%}
+
+![Correlation matrix](images/03_correlation.png){width=60%}

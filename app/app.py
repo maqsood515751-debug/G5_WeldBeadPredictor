@@ -226,7 +226,7 @@ with tabs[1]:
         x = np.linspace(-w / 2, w / 2, 200)
         top = h * (1 - (2 * x / w) ** 2)                        # parabolic reinforcement
         bottom = -dpt * np.sqrt(np.clip(1 - (2 * x / w) ** 2, 0, None))   # elliptical penetration
-        span = max(w, 4) * 1.0
+        span = max(w, 4) * 1.45
         ax.add_patch(Polygon([[-span, 0], [span, 0], [span, -max(dpt, 1) * 1.8], [-span, -max(dpt, 1) * 1.8]],
                              closed=True, facecolor="#d9dde3", edgecolor="#555", label="base plate"))
         ax.fill_between(x, 0, top, color="#e0741f", alpha=0.85, label="reinforcement (height)")

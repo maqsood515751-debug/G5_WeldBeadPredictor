@@ -2,14 +2,15 @@
 title: "Team & sources"
 ---
 
-## Team
+## Team (Group 5)
 
-| Student | Name | Responsibility |
-|---|---|---|
-| A | [Name] | Loading, cleaning and exploring the data; data dictionary |
-| B | [Name] | Training, splitting, evaluation, physics checks |
-| C | [Name] | Streamlit app |
-| D | [Name] | Website, report, user manual, README |
+| Student | Registration No. | Name | Responsibility |
+|---|---|---|---|
+| A | 12-3-1-007-2023 | Maqsood Ahmad | Loading, cleaning and exploring the data; data dictionary |
+| B | 12-3-1-009-2023 | Muhammad Abdullah | Training, splitting, evaluation, physics checks |
+| C | 12-3-1-011-2023 | Muhammad Ahsan Khan | Streamlit app |
+| D | 12-3-1-017-2023 | Shaan Muhammad | Website and README |
+| E | 12-3-1-019-2023 | Shees Bin Rasheed | Report, user manual, testing with the manual |
 
 ## Sources
 

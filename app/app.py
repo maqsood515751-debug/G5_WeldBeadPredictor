@@ -147,6 +147,42 @@ st.markdown(f"""
   <div class="by">👨‍🏭 Made by {AUTHOR}</div>
 </div>
 """, unsafe_allow_html=True)
+TEAM = [
+    ("A", "12-3-1-007-2023", "Maqsood Ahmad", "Data loading, cleaning, exploring; data dictionary"),
+    ("B", "12-3-1-009-2023", "Muhammad Abdullah", "Training, splitting, evaluation, physics checks"),
+    ("C", "12-3-1-011-2023", "Muhammad Ahsan Khan", "Streamlit app"),
+    ("D", "12-3-1-017-2023", "Shaan Muhammad", "Website and README"),
+    ("E", "12-3-1-019-2023", "Shees Bin Rasheed", "Report, user manual, testing with the manual"),
+]
+TEAM_COLORS = ["#ff6a00", "#ee0979", "#8e2de2", "#0f7bdc", "#00b09b"]
+team_rows = "".join(
+    f'<tr><td><span class="badge" style="background:{c}">{s}</span></td><td>{r}</td>'
+    f'<td><b>{n}</b></td><td>{job}</td></tr>'
+    for (s, r, n, job), c in zip(TEAM, TEAM_COLORS))
+st.markdown(f"""
+<style>
+.team {{background:#fff; border-radius:18px; padding:14px 18px 6px 18px; margin-bottom:14px;
+        box-shadow:0 6px 18px rgba(106,48,147,.12); border-top:5px solid #dd2476;}}
+.team h3 {{margin:0 0 8px 0; font-size:1.15rem;}}
+.team table {{width:100%; border-collapse:collapse; font-size:.93rem;}}
+.team th {{text-align:left; padding:7px 10px; color:white;
+           background:linear-gradient(90deg,#6a3093,#dd2476,#f09819);}}
+.team th:first-child {{border-radius:10px 0 0 10px;}} .team th:last-child {{border-radius:0 10px 10px 0;}}
+.team td {{padding:7px 10px; border-bottom:1px solid #f3e6ee;}}
+.team tr:last-child td {{border-bottom:none;}}
+.team tr:hover td {{background:#fff4ea;}}
+.team .badge {{display:inline-block; width:28px; height:28px; line-height:28px; text-align:center;
+               border-radius:50%; color:white; font-weight:800;}}
+</style>
+<div class="team">
+  <h3>👷 Group 5 team</h3>
+  <table>
+    <tr><th>Student</th><th>Registration No.</th><th>Name</th><th>Responsibility</th></tr>
+    {team_rows}
+  </table>
+</div>
+""", unsafe_allow_html=True)
+
 st.markdown(f'<div class="quip">{QUIPS[st.session_state.get("_q", 0) % len(QUIPS)]}</div>',
             unsafe_allow_html=True)
 st.info(LIMITATIONS, icon="ℹ️")
